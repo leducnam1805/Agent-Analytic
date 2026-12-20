@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-analytic"
+version = "0.1.0"
+description = "Agent phân tích yêu cầu khách hàng và sinh kịch bản phát triển phần mềm (master prompt chia phase)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=2.23",
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+agent-analytic = "agent_analytic.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agent_analytic = ["prompts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
