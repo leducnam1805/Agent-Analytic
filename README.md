@@ -14,7 +14,8 @@ Claude Code tự làm cả quy trình: đọc yêu cầu và repository, hỏi t
     ├── template.md             # bước 7: khung kịch bản 17 mục
     ├── example.md              # ví dụ mẫu (tiệm tóc đặt lịch)
     └── criteria.md             # bước 8: tiêu chí tự kiểm lớp A và lớp B
-examples/                       # yêu cầu mẫu để chạy thử
+input/                          # đặt file yêu cầu của khách hàng vào đây (có 2 file mẫu)
+output/                         # skill ghi kịch bản SCENARIO-<slug>.md vào đây
 docs/DESIGN.md                  # thiết kế và quyết định
 ```
 
@@ -40,15 +41,17 @@ Trong Claude Code, gọi skill rồi đưa yêu cầu:
 /phan-tich-yeu-cau-kich-ban Tiệm tóc của tôi muốn khách đặt lịch online, chọn thợ, nhận nhắc lịch qua Zalo.
 ```
 
-Hoặc chỉ tới file yêu cầu:
+Hoặc đặt yêu cầu vào thư mục `input/` rồi chỉ tới file đó:
 
 ```
-/phan-tich-yeu-cau-kich-ban examples/ong-do-ai/request.md
+/phan-tich-yeu-cau-kich-ban input/ong-do-ai.md
 ```
+
+Gõ lệnh không kèm gì thì skill liệt kê các file trong `input/` và hỏi chọn file nào.
 
 Claude cũng tự dùng skill khi bạn nói kiểu "phân tích yêu cầu này và lên kịch bản phát triển".
 
-Kết quả là file `scenarios/SCENARIO-<slug>.md`. Sau đó bạn đưa file này cho Claude Code (hoặc coding agent khác) ở repository sản phẩm để triển khai theo từng phase.
+Kết quả là file `output/SCENARIO-<slug>.md`. Sau đó bạn đưa file này cho Claude Code (hoặc coding agent khác) ở repository sản phẩm để triển khai theo từng phase.
 
 ## Chỉnh skill
 
