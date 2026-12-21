@@ -1,6 +1,6 @@
 # Tiêu chí tự kiểm
 
-Chấm kịch bản theo hai lớp trước khi giao. Lớp A kiểm hình thức, đọc lướt là thấy. Lớp B kiểm nội dung, cần đọc kỹ và đối chiếu với yêu cầu gốc. Mục nào trượt thì sửa ngay trong file, rồi chấm lại. Tối đa 2 vòng sửa; sau đó còn trượt thì báo rõ cho người dùng.
+Chấm trước khi giao. Lớp A kiểm hình thức kịch bản, đọc lướt là thấy. Lớp B kiểm nội dung kịch bản, cần đọc kỹ và đối chiếu với yêu cầu gốc. Lớp C (cuối file) kiểm tài liệu quy trình, chỉ dùng khi đầu vào là spec. Mục nào trượt thì sửa ngay trong file, rồi chấm lại. Tối đa 2 vòng sửa; sau đó còn trượt thì báo rõ cho người dùng.
 
 ## Lớp A – Hình thức
 
@@ -50,3 +50,17 @@ Cuối lượt, báo cho người dùng ngắn gọn:
 - Số giả định [INFERRED] và số câu còn mở [OPEN].
 - Tiêu chí nào từng trượt và đã sửa ra sao.
 - Tiêu chí nào vẫn trượt sau 2 vòng sửa, nếu có.
+
+## Lớp C – Tài liệu quy trình (khi có PROCESS-<slug>.md)
+
+| # | Kiểm tra | Đạt khi |
+| --- | --- | --- |
+| C1 | Đủ mục | Có đủ 11 tiêu đề `## 0.` đến `## 10.` |
+| C2 | Phủ hết spec | Mọi câu yêu cầu trong spec đều có REQ-ID; đếm lại số mục chức năng trong spec để đối chiếu |
+| C3 | Có nguồn | Mỗi REQ-ID ghi mục hoặc trang trong spec |
+| C4 | Không bịa yêu cầu | Không có REQ-ID nào thiếu nguồn trong spec; điều spec bỏ sót nằm ở Q-ID, không ở danh sách yêu cầu |
+| C5 | Bắt được vấn đề | Mọi yêu cầu mơ hồ, mâu thuẫn hoặc không đo được đều có Q-ID |
+| C6 | Giai đoạn cụ thể | Mỗi giai đoạn có đầu ra tên cụ thể và cổng hoàn thành đo được, nhắc REQ-ID khi liên quan |
+| C7 | Truy vết | Mọi yêu cầu Must và Should có dòng trong ma trận truy vết |
+| C8 | Không bịa con số | Không có số ngày công, chi phí hay ngày cụ thể mà spec không nêu |
+| C9 | Rủi ro gắn nguồn | Mỗi rủi ro trỏ tới REQ-ID hoặc Q-ID |

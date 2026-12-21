@@ -60,3 +60,24 @@ Lập bảng quyết định cho mọi hạng mục thiết kế cần (stack, l
 - Không thể chọn thay khách (ví dụ cần tài khoản Zalo OA, cần giấy phép) → ghi [OPEN] ở mục 0, và đưa vào danh sách BLOCKED ở mục 15.
 
 Ưu tiên stack khách nêu hoặc repository đang dùng. Khi phải tự chọn, nói lý do trong một câu.
+
+## Khi đầu vào là tài liệu spec
+
+Nhận biết: file dài, có mục lục hoặc các mục đánh số, liệt kê chức năng, phi chức năng, ràng buộc, thời hạn (REQ, spec, SRS, RFP, hồ sơ mời thầu). Khi đó làm thêm các việc sau trước bước 5.
+
+**Tách yêu cầu thành REQ-ID.** Mỗi câu "hệ thống phải / cần / cho phép..." thành một dòng riêng. Câu chứa nhiều yêu cầu thì tách ra. Ghi nguồn là mục hoặc trang trong spec. Đánh mã FR-xx (chức năng), NFR-xx (phi chức năng), CON-xx (ràng buộc).
+
+**Kiểm chất lượng từng yêu cầu.** Một yêu cầu tốt thì:
+
+| Đặc tính | Dấu hiệu trượt | Cách xử lý |
+| --- | --- | --- |
+| Rõ ràng | "nhanh", "thân thiện", "dễ dùng", "linh hoạt" | Đề xuất con số đo được, ghi [INFERRED], đưa vào Q&A |
+| Kiểm thử được | Không viết được test case | Đề xuất tiêu chí chấp nhận |
+| Đầy đủ | Thiếu ai làm, khi nào, dữ liệu gì, lỗi thì sao | Đưa vào Q&A |
+| Đơn nhất | Một câu nhiều yêu cầu | Tách REQ-ID |
+| Nhất quán | Mâu thuẫn với yêu cầu khác | Đưa vào Q&A, loại "mâu thuẫn", nêu cả hai REQ-ID |
+| Khả thi | Vượt thời hạn hoặc công nghệ hiện có | Đưa vào rủi ro, đề xuất phương án |
+
+**Tìm phần spec bỏ sót.** Spec của khách thường thiếu: phân quyền và vai trò quản trị, xử lý lỗi, dữ liệu cũ cần migrate, sao lưu, nhật ký thao tác, bảo mật và dữ liệu cá nhân, môi trường triển khai, bảo hành. Ghi thành Q-ID, không tự thêm vào phạm vi.
+
+**Hai loại câu hỏi.** Danh sách Q&A đầy đủ (mục 2 của tài liệu quy trình) gửi khách sau, không giới hạn số câu. Bước 5 của skill chỉ hỏi người dùng tối đa 5 câu chặn được việc viết tài liệu ngay bây giờ, ví dụ mô hình hợp đồng hay mục tiêu của tài liệu.
