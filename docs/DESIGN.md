@@ -1,16 +1,14 @@
 # Thiết kế
 
-Tài liệu thiết kế đầy đủ (mục tiêu, cấu trúc rút từ bản mẫu Ông Đồ AI, sơ đồ pipeline, template, tiêu chí, system prompt):
+Tài liệu thiết kế đầy đủ (cấu trúc rút từ bản mẫu Ông Đồ AI, sơ đồ pipeline, template, tiêu chí):
 https://claude.ai/artifact/3Ak6KDzjnM73WpLMZpuGbY
 
 ## Quyết định chính
 
 | Hạng mục | Quyết định | Lý do |
 | --- | --- | --- |
-| Kiểu hệ thống | Workflow do code điều khiển, không phải agent tự chọn công cụ | Các bước cố định; dễ test và truy vết |
-| Model | `claude-opus-5-5`, adaptive thinking, effort `high` | Phân tích và viết đặc tả dài cần suy luận tốt |
-| Đầu ra phân tích | Structured output (Pydantic `RequirementAnalysis`) | Không phải đoán định dạng; kiểm tra được bằng code |
-| Đầu ra kịch bản | Markdown, streaming | Dài; tránh timeout |
-| Tự kiểm | Bộ kiểm tất định + Claude chấm 10 tiêu chí, tối đa 2 lần sửa | Phần đo được thì đo bằng code |
-| Hỏi lại | Tối đa 5 câu, có mặc định | Không chặn khi khách vắng mặt |
-| Fallback | `fallbacks: "default"` phía server | Một lần từ chối nhầm không làm hỏng cả lượt chạy |
+| Hình thức | Skill viết bằng lời cho Claude Code | Claude Code đã có sẵn khả năng đọc repo, hỏi người dùng, ghi file; không cần viết chương trình riêng |
+| Cấu trúc skill | SKILL.md ngắn + file tham chiếu đọc theo bước | Chỉ nạp nội dung khi cần, SKILL.md dễ đọc và dễ sửa |
+| Hỏi lại | Tối đa 5 câu, có mặc định, hỏi một lượt | Không chặn khi khách vắng mặt; mọi giả định được ghi [INFERRED] |
+| Đầu ra | `scenarios/SCENARIO-<slug>.md`, không ghi đè | Giữ lịch sử các phiên bản kịch bản |
+| Tự kiểm | Lớp A (hình thức) + lớp B (nội dung), tối đa 2 vòng sửa | Bắt lỗi thiếu mục và lỗi bịa yêu cầu trước khi giao |

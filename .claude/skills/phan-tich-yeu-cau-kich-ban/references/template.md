@@ -1,4 +1,7 @@
-<!-- prompt-version: template@1 -->
+# Template kịch bản phát triển
+
+Kịch bản luôn theo đúng khung dưới đây, đủ 17 tiêu đề cấp 2 từ "## 0." đến "## 16.". Phần trong ngoặc là hướng dẫn điền, không chép vào kịch bản.
+
 # MASTER PROMPT – <TÊN DỰ ÁN> – <TÍNH NĂNG/PHẠM VI> – V<x.y>
 
 ## 0. TÓM TẮT PHÂN TÍCH
